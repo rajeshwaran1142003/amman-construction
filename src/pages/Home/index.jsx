@@ -9,8 +9,14 @@ import ProjectsSection from './ProjectsSection';
 import NewsSection from './NewsSection';
 import ServicesSection from './ServicesSection';
 import GallerySection from './GallerySection';
+import { initScrollAnimations } from '../../hooks/useScrollAnimation';
 
 const Home = () => {
+  React.useEffect(() => {
+    const cleanup = initScrollAnimations();
+    return cleanup;
+  }, []);
+
   return (
     <>
       <Helmet>
@@ -23,10 +29,10 @@ const Home = () => {
         <meta property="og:description" content="Leading construction company in Singapore specializing in mechanical engineering, electrical works, and structural engineering. Delivering innovative, safe, and sustainable construction solutions with decades of expertise." />
       </Helmet>
 
-      <div className="w-full bg-[#f9fafb]">
+      <div className="w-full bg-gray-50">
         <Header />
         
-        <main className="flex flex-col gap-[44px]">
+        <main className="flex flex-col">
           <HeroSection />
           <ContractorsSection />
           <DirectorSection />

@@ -25,35 +25,41 @@ const ContractorsSection = () => {
   ];
 
   return (
-    <section className="w-full bg-white">
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-[30px]">
+    <section className="w-full bg-gradient-to-br from-gray-50 to-white py-20">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Title */}
-        <div className="text-center mb-[30px]">
-          <h2 className="text-[#019248] text-[20px] font-bold leading-[25px]">
+        <div className="text-center mb-16 fade-in">
+          <h2 className="text-gray-900 text-3xl md:text-4xl font-bold leading-tight mb-4">
             Our Most Reputed Main Contractor's
           </h2>
+          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+            Trusted partnerships with industry-leading contractors
+          </p>
         </div>
 
         {/* Contractors Grid */}
-        <div className="flex flex-col lg:flex-row gap-[75px] lg:gap-[150px] justify-center items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {contractors?.map((contractor, index) => (
-            <div key={contractor?.id} className={`flex flex-col items-center gap-[4px] w-full lg:w-[214px] ${index === 3 ? 'mt-0 lg:mt-[38px]' : ''}`}>
+            <div key={contractor?.id} className="card p-6 text-center fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
               {contractor?.image ? (
-                <div className="bg-[#f9fafb] p-[6px] rounded-sm mb-[16px]">
+                <div className="bg-gray-100 p-4 rounded-xl mb-6 mx-auto w-20 h-20 flex items-center justify-center hover:bg-emerald-50 transition-colors">
                   <img 
                     src={contractor?.image} 
                     alt={`contractor ${contractor?.id}`}
-                    className="w-[60px] h-[60px] object-contain"
+                    className="w-12 h-12 object-contain"
                   />
                 </div>
               ) : (
-                <div className="mb-[20px]">
-                  <h3 className="text-[#374151] text-[14px] font-bold leading-[17px] text-center mb-[4px]">
+                <div className="mb-6">
+                  <div className="bg-emerald-100 p-4 rounded-xl mb-4 mx-auto w-20 h-20 flex items-center justify-center">
+                    <span className="text-emerald-600 text-2xl font-bold">S</span>
+                  </div>
+                  <h3 className="text-gray-900 text-lg font-bold mb-2">
                     {contractor?.title}
                   </h3>
                 </div>
               )}
-              <p className="text-[#374151] text-[12px] font-medium leading-[16px] text-center w-full">
+              <p className="text-gray-600 text-sm leading-relaxed">
                 {contractor?.description}
               </p>
             </div>

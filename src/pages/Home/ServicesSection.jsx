@@ -25,7 +25,7 @@ const ServicesSection = () => {
   return (
     <section 
       id="services"
-      className="w-full relative"
+      className="w-full relative py-20"
       style={{
         backgroundImage: "url('/images/img_rectangle_3389.png')",
         backgroundSize: 'cover',
@@ -34,34 +34,39 @@ const ServicesSection = () => {
       }}
     >
       {/* Overlay */}
-      <div className="absolute inset-0 bg-[#000000b2]"></div>
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-900/90 via-slate-800/80 to-slate-900/90"></div>
       {/* Content */}
-      <div className="relative w-full max-w-[1440px] mx-auto px-[21px] sm:px-[42px] py-[42px]">
-        <div className="flex flex-col items-center gap-[32px] w-full max-w-[76%] mx-auto">
+      <div className="relative w-full max-w-[1440px] mx-auto px-6 sm:px-12">
+        <div className="flex flex-col items-center gap-16 w-full">
           {/* Section Title */}
-          <h2 className="text-[#f9fafb] text-[20px] font-bold leading-[25px] text-center">
+          <div className="text-center fade-in">
+            <h2 className="text-white text-4xl md:text-5xl font-bold leading-tight mb-4">
             Our Services
-          </h2>
+            </h2>
+            <p className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto">
+              Delivering comprehensive construction solutions with expertise and precision
+            </p>
+          </div>
 
           {/* Services Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[24px] w-full">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl mx-auto">
             {services?.map((service) => (
-              <a key={service?.id} href="/services" className="group flex flex-col items-center gap-[14px] w-full lg:w-[216px] transform transition-all hover:-translate-y-1">
+              <a key={service?.id} href="/services" className="group card bg-white/10 backdrop-blur-md border border-white/20 p-8 text-center hover:bg-white/20 transition-all duration-300 fade-in" style={{ animationDelay: `${service.id * 0.1}s` }}>
                 {/* Service Icon */}
-                <div className="bg-[var(--brand-accent-yellow)] p-[10px] rounded-[30px] shadow-md group-hover:shadow-lg transition-shadow">
+                <div className="service-icon mx-auto mb-6">
                   <img 
                     src={service?.icon} 
                     alt={service?.title}
-                    className="w-[60px] h-[60px]"
+                    className="w-12 h-12 filter brightness-0 invert"
                   />
                 </div>
 
                 {/* Service Content */}
-                <div className="flex flex-col items-center gap-[8px] lg:gap-[10px] w-full">
-                  <h3 className="text-[#f9fafb] text-[14px] font-bold leading-[17px] text-center group-hover:text-[var(--brand-accent-yellow)] transition-colors">
+                <div className="flex flex-col items-center gap-4 w-full">
+                  <h3 className="text-white text-xl font-bold leading-tight group-hover:text-emerald-400 transition-colors">
                     {service?.title}
                   </h3>
-                  <p className="text-[#f9fafb] text-[12px] font-normal leading-[16px] text-center w-full">
+                  <p className="text-gray-300 text-sm leading-relaxed">
                     {service?.description}
                   </p>
                 </div>
@@ -70,10 +75,10 @@ const ServicesSection = () => {
           </div>
 
           {/* Explore All Button */}
-          <div className="w-full flex justify-center mt-[32px]">
+          <div className="w-full flex justify-center mt-12 fade-in" style={{ animationDelay: '0.6s' }}>
             <a
               href="/services"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[var(--brand-accent-yellow)] text-[#111827] font-semibold shadow-md hover:shadow-lg transform transition-all hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent-yellow)]"
+              className="btn btn-primary px-8 py-4 text-lg font-semibold shadow-xl"
               aria-label="Explore all services and projects"
             >
               Explore All

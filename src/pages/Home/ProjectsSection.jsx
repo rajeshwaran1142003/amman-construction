@@ -28,24 +28,27 @@ const ProjectsSection = () => {
   const types = ['Renovation', 'Electrical', 'Fire Protection', 'Civil'];
 
   return (
-    <section className="w-full bg-white">
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-[30px]">
+    <section className="w-full bg-gradient-to-br from-gray-50 to-white py-20">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Title */}
-        <div className="text-center mb-[30px]">
-          <h2 className="text-[#019248] text-[20px] font-bold leading-[25px]">
+        <div className="text-center mb-16 fade-in">
+          <h2 className="text-gray-900 text-3xl md:text-4xl font-bold leading-tight mb-4">
             Major Projects Track Record
           </h2>
+          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+            Showcasing our successful project completions and trusted partnerships
+          </p>
         </div>
 
         {/* Simple Filters (UI only for now) */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
-          <select className="border border-[#d1d5db] rounded px-3 py-2 text-sm" aria-label="Filter by year">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 fade-in">
+          <select className="form-input max-w-xs" aria-label="Filter by year">
             <option value="">All Years</option>
             {years.map(y => (
               <option key={y} value={y}>{y}</option>
             ))}
           </select>
-          <select className="border border-[#d1d5db] rounded px-3 py-2 text-sm" aria-label="Filter by type">
+          <select className="form-input max-w-xs" aria-label="Filter by type">
             <option value="">All Types</option>
             {types.map(t => (
               <option key={t} value={t}>{t}</option>
@@ -54,33 +57,28 @@ const ProjectsSection = () => {
         </div>
 
         {/* Projects Table */}
-        <div className="w-full lg:w-[60%] mx-auto bg-[#f9fafb] rounded-[6px] overflow-hidden">
-          {/* Table Header */}
-          <div className="flex justify-between items-center px-[20px] py-[14px] border-b border-[#d1d5db]">
-            <h3 className="text-[#374151] text-[16px] font-bold leading-[20px]">
-              Project Title
-            </h3>
-            <h3 className="text-[#374151] text-[16px] font-bold leading-[20px]">
-              Main Contractor
-            </h3>
-          </div>
-
-          {/* Table Body */}
-          <div className="flex flex-col">
-            {projects?.map((project, index) => (
-              <div key={index} className="flex flex-col lg:flex-row justify-between items-start border-b border-[#e5e7eb] last:border-b-0">
-                <div className="w-full lg:w-[34%] px-[8px] py-[16px] lg:py-[22px]">
-                  <p className="text-[#374151] text-[14px] font-normal leading-[20px] text-left">
-                    {project?.title}
-                  </p>
-                </div>
-                <div className="w-full lg:w-[50%] px-[8px] py-[16px] lg:py-[30px] border-l-0 lg:border-l border-[#d1d5db]">
-                  <p className="text-[#374151] text-[14px] font-normal leading-[17px] text-left">
-                    {project?.contractor}
-                  </p>
-                </div>
-              </div>
-            ))}
+        <div className="w-full max-w-6xl mx-auto fade-in">
+          <div className="overflow-x-auto">
+            <table className="modern-table">
+              <thead>
+                <tr>
+                  <th className="text-left">Project Description</th>
+                  <th className="text-left">Main Contractor</th>
+                </tr>
+              </thead>
+              <tbody>
+                {projects?.map((project, index) => (
+                  <tr key={index} className="hover:bg-gray-50 transition-colors">
+                    <td className="text-gray-700 leading-relaxed">
+                      {project?.title}
+                    </td>
+                    <td className="text-gray-700 font-medium">
+                      {project?.contractor}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
