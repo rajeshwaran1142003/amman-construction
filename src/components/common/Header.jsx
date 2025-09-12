@@ -64,10 +64,10 @@ const Header = () => {
       <div className={`w-full transition-all duration-300 ${
         isScrolled ? 'bg-gradient-to-r from-red-500 to-red-600' : 'bg-[#fb0100]'
       }`}>
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-[24px]">
-          <div className={`flex flex-col sm:flex-row justify-center items-center transition-all duration-300 ${
-            isScrolled ? 'py-2' : 'py-[10px]'
-          } gap-2 sm:gap-4 lg:gap-0`}>
+        {/* Top Header Bar - Desktop Only */}
+        <div className={`w-full transition-all duration-300 hidden lg:block ${
+          isScrolled ? 'bg-gradient-to-r from-red-500 to-red-600' : 'bg-[#fb0100]'
+        }`}>
             {/* Contact Info Row */}
             <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 lg:gap-[20px] text-xs animate-fade-in-up">
               {/* Location */}
