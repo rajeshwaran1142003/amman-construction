@@ -15,6 +15,45 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Navigation items with icons
+  const navItems = [
+    { 
+      path: '/', 
+      label: 'Home', 
+      icon: (
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+      )
+    },
+    { 
+      path: '/about', 
+      label: 'About us', 
+      icon: (
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+      )
+    },
+    { 
+      path: '/services', 
+      label: 'Services & Projects', 
+      icon: (
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+        </svg>
+      )
+    },
+    { 
+      path: '/contact', 
+      label: 'Contact us', 
+      icon: (
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+      )
+    }
+  ];
   return (
     <header className={`w-full sticky top-0 z-50 transition-all duration-300 ${
       isScrolled 
@@ -100,19 +139,15 @@ const Header = () => {
             <div className="hidden lg:flex items-center gap-[20px] animate-fade-in-right">
               <nav className="flex flex-col items-start gap-1">
                 <div className="flex items-center gap-[32px]">
-                  <Link to="/" className="nav-link text-gray-700 text-sm font-semibold leading-[17px] hover:text-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded transition-all duration-200">
-                    Home
-                  </Link>
-                  <Link to="/about" className="nav-link text-gray-700 text-sm font-medium leading-[17px] hover:text-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded transition-all duration-200">
-                    About us
-                  </Link>
-                  <Link to="/services" className="nav-link text-gray-700 text-sm font-medium leading-[17px] hover:text-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded transition-all duration-200">
-                    Services & Projects
-                  </Link>
-                  <Link to="/contact" className="nav-link text-gray-700 text-sm font-medium leading-[17px] hover:text-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded transition-all duration-200">
-                    Contact us
-                  </Link>
-                  
+                  {navItems.map((item, index) => (
+                    <Link 
+                      key={item.path}
+                      to={item.path} 
+                      className={`nav-link text-gray-700 text-sm ${index === 0 ? 'font-semibold' : 'font-medium'} leading-[17px] hover:text-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded transition-all duration-200`}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
                 </div>
               </nav>
               
@@ -127,39 +162,68 @@ const Header = () => {
               />
             </div>
 
-            {/* Mobile Menu Button */}
-            <button 
-              className="block lg:hidden p-2 hover:bg-gray-100 rounded-lg transition-all duration-200 hover:scale-105"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle menu"
-            >
-              <div className="w-6 h-6 flex flex-col justify-center items-center gap-1">
-                <span className={`block w-5 h-0.5 bg-gray-700 transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-1.5' : ''}`}></span>
-                <span className={`block w-5 h-0.5 bg-gray-700 transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`}></span>
-                <span className={`block w-5 h-0.5 bg-gray-700 transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-1.5' : ''}`}></span>
-              </div>
-            </button>
+            {/* Mobile/Tablet Icon Navigation */}
+            <div className="flex lg:hidden items-center gap-1">
+              {/* Icon Navigation for Mobile/Tablet */}
+              <nav className="hidden md:flex items-center gap-2">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className="group flex items-center justify-center p-3 rounded-xl hover:bg-emerald-50 transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+                    aria-label={item.label}
+                    title={item.label}
+                  >
+                    <span className="text-gray-600 group-hover:text-emerald-600 transition-colors duration-300">
+                      {item.icon}
+                    </span>
+                  </Link>
+                ))}
+                <button className="group flex items-center justify-center p-3 rounded-xl hover:bg-gray-50 transition-all duration-300 hover:scale-110" aria-label="Search" title="Search">
+                  <svg className="w-5 h-5 text-gray-600 group-hover:text-emerald-600 transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </button>
+              </nav>
+
+              {/* Hamburger Menu for Mobile */}
+              <button 
+                className="md:hidden p-2 hover:bg-gray-100 rounded-lg transition-all duration-200 hover:scale-105"
+                onClick={() => setMenuOpen(!menuOpen)}
+                aria-label="Toggle menu"
+              >
+                <div className="w-6 h-6 flex flex-col justify-center items-center gap-1">
+                  <span className={`block w-5 h-0.5 bg-gray-700 transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-1.5' : ''}`}></span>
+                  <span className={`block w-5 h-0.5 bg-gray-700 transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`}></span>
+                  <span className={`block w-5 h-0.5 bg-gray-700 transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-1.5' : ''}`}></span>
+                </div>
+              </button>
+            </div>
           </div>
 
-          {/* Mobile Navigation */}
-          <div className={`${menuOpen ? 'block animate-fade-in-up' : 'hidden'} lg:hidden pb-4 border-t border-gray-200/50`}>
+          {/* Mobile Dropdown Navigation (only for small screens) */}
+          <div className={`${menuOpen ? 'block animate-fade-in-up' : 'hidden'} md:hidden pb-4 border-t border-gray-200/50`}>
             <nav className="flex flex-col gap-4 pt-4">
-              <Link to="/" className="text-gray-700 text-sm font-bold leading-[17px] text-left hover:text-emerald-600 transition-colors py-2 px-2 rounded-lg hover:bg-gray-50">
-                Home
-              </Link>
-              <Link to="/about" className="text-gray-700 text-sm font-medium leading-[17px] text-left hover:text-emerald-600 transition-colors py-2 px-2 rounded-lg hover:bg-gray-50">
-                About us
-              </Link>
-              <Link to="/services" className="text-gray-700 text-sm font-medium leading-[17px] text-left hover:text-emerald-600 transition-colors py-2 px-2 rounded-lg hover:bg-gray-50">
-                Services & Projects
-              </Link>
-              <Link to="/contact" className="text-gray-700 text-sm font-medium leading-[17px] text-left hover:text-emerald-600 transition-colors py-2 px-2 rounded-lg hover:bg-gray-50">
-                Contact us
-              </Link>
+              {navItems.map((item, index) => (
+                <Link 
+                  key={item.path}
+                  to={item.path} 
+                  className={`flex items-center gap-3 text-gray-700 text-sm ${index === 0 ? 'font-bold' : 'font-medium'} leading-[17px] text-left hover:text-emerald-600 transition-colors py-3 px-3 rounded-lg hover:bg-gray-50`}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <span className="text-gray-500">
+                    {item.icon}
+                  </span>
+                  {item.label}
+                </Link>
+              ))}
               
               <div className="flex items-center gap-4 pt-2">
-                <button className="p-2 hover:bg-gray-100 rounded-lg transition-all duration-200 hover:scale-105" aria-label="Search">
-                  <img src="/images/img_search.svg" alt="search" className="w-6 h-6" />
+                <button className="flex items-center gap-2 p-3 hover:bg-gray-100 rounded-lg transition-all duration-200 hover:scale-105" aria-label="Search">
+                  <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                  <span className="text-sm text-gray-700">Search</span>
                 </button>
                 <Button
                   text="Get a Quote"
